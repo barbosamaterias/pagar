@@ -125,7 +125,6 @@ function linhasInfo(d) {
   return '<div class="linhas">' +
     '<div class="lin"><span>Pedido</span><span>' + esc(d.pedido) + '</span></div>' +
     (d.status === 'CONCLUIDA' ? '' : '<div class="lin"><span>Válido até</span><span>' + esc(dataHora(d.expira_em)) + '</span></div>') +
-    (r ? '<div class="lin"><span>Recebedor</span><span>' + esc(r) + '</span></div>' : '') +
     '</div>';
 }
 
