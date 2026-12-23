@@ -6,62 +6,64 @@
 <title>Pix · Comercial Barbosa</title>
 <meta name="description" content="Pague o seu pedido da Comercial Barbosa com Pix.">
 <meta property="og:title" content="Pix do seu pedido · Comercial Barbosa">
-<meta property="og:description" content="Toque para ver o QR Code e copiar o código Pix.">
+<meta property="og:description" content="Toque para copiar o código Pix e pagar no app do seu banco.">
 <meta property="og:image" content="https://pagar.comercialbarbosa.com/icone-512.png">
 <meta name="theme-color" content="#ffffff">
 <meta name="robots" content="noindex">
 <link rel="apple-touch-icon" href="icone-180.png">
 <link rel="icon" href="icone-192.png">
-<!-- Pagina do Pix - pagar.comercialbarbosa.com, repositorio barbosamaterias/pagar (Luiz, 22/12/2026): o vendedor manda so o link (?c=<codigo curto aleatorio>). Os dados (pedido, valor,
-     validade, codigo copia e cola e o desenho do QR) vem da nuvem do rastreio (api=pix), publicados pelo servidor
-     (pix_sicoob.py). Nenhum dado do cliente na pagina nem na URL. ?teste = exemplo. -->
+<!-- Pagina do Pix - pagar.comercialbarbosa.com, repositorio barbosamaterias/pagar (Luiz, 22/12/2026): o vendedor manda so o
+     link (?c=<codigo curto aleatorio>). Os dados (pedido, valor, validade, codigo copia e cola, desenho do QR e o resumo do
+     pedido) vem da nuvem do rastreio (api=pix), publicados pelo servidor (pix_sicoob.py). Nenhum dado do cliente.
+     22/12 20h: visual no modelo que o Luiz mostrou (valor no centro, botao verde grande, passos, QR embaixo, "Seu pedido").
+     ?teste = exemplo; ?teste=CONCLUIDA / EXPIRADA. -->
 <style>
-  :root { --verm: #E2231A; --txt: #16181D; --cinza: #6B7280; --linha: #E6E8EC; --fundo: #F4F5F7; --verde: #0F8A4A; }
   * { box-sizing: border-box; }
-  html, body { margin: 0; background: var(--fundo); color: var(--txt);
-               font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; -webkit-font-smoothing: antialiased; }
-  .topo { background: #fff; border-bottom: 1px solid var(--linha); padding: 14px 0; text-align: center; }
-  .topo img { height: 56px; }
-  main { max-width: 440px; margin: 0 auto; padding: 18px 16px 40px; }
-  .card { background: #fff; border: 1px solid var(--linha); border-radius: 16px; padding: 22px 20px; }
-  .rot { font-size: 13px; color: var(--cinza); letter-spacing: .2px; }
-  .valor { font-size: 34px; font-weight: 700; margin: 4px 0 14px; letter-spacing: -.5px; }
-  .linhas { border-top: 1px solid var(--linha); }
-  .lin { display: flex; justify-content: space-between; gap: 12px; padding: 11px 0; border-bottom: 1px solid var(--linha); font-size: 15px; }
-  .lin span:first-child { color: var(--cinza); }
-  .lin span:last-child { font-weight: 600; text-align: right; }
-  .qr { display: flex; justify-content: center; margin: 22px 0 8px; }
-  .qr canvas { width: 220px; height: 220px; image-rendering: pixelated; }
-  .dica { text-align: center; font-size: 13px; color: var(--cinza); margin-bottom: 18px; }
-  .btn { display: block; width: 100%; border: 0; border-radius: 12px; background: var(--verm); color: #fff; font-size: 17px;
-         font-weight: 600; padding: 16px; cursor: pointer; -webkit-tap-highlight-color: transparent; }
-  .btn:active { opacity: .85; }
-  .btn.ok { background: var(--verde); }
-  .codigo { margin-top: 12px; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; color: var(--cinza);
-            background: var(--fundo); border-radius: 10px; padding: 10px 12px; word-break: break-all; line-height: 1.45;
-            user-select: all; -webkit-user-select: all; }
-  .passos { margin: 18px 0 0; padding: 0; list-style: none; counter-reset: p; }
-  .passos li { counter-increment: p; display: flex; gap: 12px; align-items: flex-start; font-size: 14.5px; padding: 6px 0; }
-  .passos li::before { content: counter(p); flex: 0 0 24px; height: 24px; border-radius: 50%; background: var(--fundo);
-                       color: var(--txt); font-size: 13px; font-weight: 700; display: flex; align-items: center; justify-content: center; }
-  .estado { text-align: center; padding: 26px 6px 6px; }
-  .estado .ico { width: 64px; height: 64px; border-radius: 50%; margin: 0 auto 14px; display: flex; align-items: center;
-                 justify-content: center; font-size: 32px; }
-  .estado h2 { margin: 0 0 6px; font-size: 21px; }
-  .estado p { margin: 0; color: var(--cinza); font-size: 15px; line-height: 1.45; }
-  .pago .ico { background: #E5F5EC; color: var(--verde); }
-  .venc .ico { background: #F1F2F4; color: var(--cinza); }
-  .aviso-teste { background: #FFF4E5; color: #8A4B00; border-radius: 10px; padding: 10px 12px; font-size: 13.5px; margin-bottom: 14px; text-align: center; font-weight: 600; }
-  .rodape { text-align: center; color: var(--cinza); font-size: 12.5px; margin-top: 18px; line-height: 1.5; }
-  .carregando { text-align: center; color: var(--cinza); padding: 40px 0; font-size: 15px; }
+  body { margin: 0; background: #fff; color: #1f1d18; -webkit-font-smoothing: antialiased;
+         font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  .w { max-width: 460px; margin: 0 auto; padding: 18px 16px 40px; }
+  .cab { text-align: center; margin: 6px 0 16px; }
+  .cab img { width: 220px; max-width: 70%; height: auto; }
+  .cx { background: #fff; border-radius: 16px; padding: 22px 18px; border: 1px solid #ece8e4;
+        box-shadow: 0 2px 12px rgba(0,0,0,.06); text-align: center; }
+  .ped { color: #666; font-size: 16px; margin: 0; }
+  .val { font-size: 40px; font-weight: 700; margin: 6px 0 2px; letter-spacing: -.5px; }
+  .vale { color: #666; font-size: 14px; margin: 0 0 18px; }
+  .bt { display: block; width: 100%; border: 0; border-radius: 12px; background: #1d8a4e; color: #fff; font-size: 20px;
+        font-weight: 700; padding: 18px 10px; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .bt:active { opacity: .9; }
+  .bt.ok { background: #14532d; }
+  .passos { text-align: left; font-size: 15px; line-height: 1.5; margin: 16px 4px 4px; padding-left: 22px; }
+  textarea { width: 100%; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11px; color: #555;
+             border: 1px solid #ddd; border-radius: 8px; padding: 8px; height: 64px; resize: none; margin-top: 12px; }
+  .qr { margin-top: 22px; color: #666; font-size: 14px; }
+  .qr canvas { display: block; margin: 10px auto 0; width: 200px; height: 200px; image-rendering: pixelated; }
+  .teste { background: #FFF4E5; color: #8A4B00; border-radius: 10px; padding: 9px 12px; font-size: 13.5px;
+           margin-bottom: 14px; font-weight: 600; }
+  .est .ico { width: 64px; height: 64px; border-radius: 50%; margin: 4px auto 12px; display: flex; align-items: center;
+              justify-content: center; font-size: 32px; }
+  .est h2 { margin: 0 0 6px; font-size: 22px; }
+  .est p { margin: 0; color: #666; font-size: 15px; line-height: 1.45; }
+  .est.pago .ico { background: #E5F5EC; color: #1d8a4e; }
+  .est.venc .ico { background: #F1F2F4; color: #666; }
+  .ped2 { margin-top: 16px; text-align: left; }
+  .ped2 summary { font-weight: 700; font-size: 17px; cursor: pointer; padding: 2px 0 8px; }
+  .ped2 table { width: 100%; border-collapse: collapse; font-size: 15px; }
+  .ped2 td { padding: 8px 0; border-top: 1px solid #eee; vertical-align: top; }
+  .ped2 .vl { text-align: right; white-space: nowrap; padding-left: 10px; }
+  .ad { color: #777; font-size: 13px; }
+  .tots td { border-top: 0; padding: 4px 0; }
+  .tots .tt td { font-weight: 700; font-size: 18px; border-top: 2px solid #ddd; padding-top: 8px; }
+  .rod { text-align: center; color: #888; font-size: 12px; margin-top: 18px; line-height: 1.5; }
+  .car { color: #666; padding: 34px 0; font-size: 15px; }
 </style>
 </head>
 <body>
-<div class="topo"><img src="logo.png" alt="Comercial Barbosa"></div>
-<main>
-  <div class="card" id="card"><div class="carregando">Carregando o seu Pix…</div></div>
-  <div class="rodape" id="rodape">Pagamento seguro via Pix, direto para a conta da loja.</div>
-</main>
+<div class="w">
+  <div class="cab"><img src="logo.png" alt="Comercial Barbosa"></div>
+  <div id="tudo"><div class="cx"><div class="car">Carregando o seu Pix…</div></div></div>
+  <p class="rod">Comercial Barbosa · Pagamento seguro via Pix, direto para a conta da loja.</p>
+</div>
 <script>
 var API = 'https://script.google.com/macros/s/AKfycbyY17l0RZnNJd8pDmfqZPVbGU6tIMMUMgVPXfPpQd_RYVJ8ig-BKM8I3RWjIa5lWVI/exec';
 var q = new URLSearchParams(location.search);
@@ -70,104 +72,110 @@ var dados = null, tentativas = 0;
 
 function rs(v) { return 'R$ ' + Number(v || 0).toFixed(2).replace('.', ',').replace(/\B(?=(\d{3})+(?!\d))/g, '.'); }
 function dataHora(iso) {
-  if (!iso) return '';
-  var m = String(iso).match(/^(\d{4})-(\d{2})-(\d{2})[T ](\d{2}):(\d{2})/);
+  var m = String(iso || '').match(/^(\d{4})-(\d{2})-(\d{2})[T ](\d{2}):(\d{2})/);
   return m ? (m[3] + '/' + m[2] + ' às ' + m[4] + ':' + m[5]) : '';
 }
+function dataCurta(iso) {
+  var m = String(iso || '').match(/^(\d{4})-(\d{2})-(\d{2})/);
+  return m ? (m[3] + '/' + m[2] + '/' + m[1].slice(2)) : '';
+}
 function venceu(d) {   // expira_em vem no horario de Brasilia, sem fuso
-  if (!d.expira_em) return false;
-  var m = String(d.expira_em).match(/^(\d{4})-(\d{2})-(\d{2})[T ](\d{2}):(\d{2})/);
+  var m = String(d.expira_em || '').match(/^(\d{4})-(\d{2})-(\d{2})[T ](\d{2}):(\d{2})/);
   if (!m) return false;
-  var fim = Date.UTC(+m[1], +m[2] - 1, +m[3], +m[4] + 3, +m[5]);
-  return Date.now() > fim;
+  return Date.now() > Date.UTC(+m[1], +m[2] - 1, +m[3], +m[4] + 3, +m[5]);
 }
 function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return {'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]; }); }
-// nome de quem recebe (campo 59 do codigo Pix): mostra para o cliente saber que e a loja
-function recebedor(br) {
-  var i = 0;
-  while (i + 4 <= br.length) {
-    var tag = br.substr(i, 2), n = parseInt(br.substr(i + 2, 2), 10);
-    if (isNaN(n)) break;
-    if (tag === '59') return br.substr(i + 4, n);
-    i += 4 + n;
-  }
-  return '';
-}
 
 function desenharQR(cv, linhas) {
-  var n = linhas.length, borda = 3, t = n + borda * 2, esc_ = 8;
-  cv.width = cv.height = t * esc_;
+  var n = linhas.length, borda = 3, t = n + borda * 2, e = 8;
+  cv.width = cv.height = t * e;
   var c = cv.getContext('2d');
   c.fillStyle = '#fff'; c.fillRect(0, 0, cv.width, cv.height);
   c.fillStyle = '#000';
   for (var y = 0; y < n; y++) for (var x = 0; x < n; x++)
-    if (linhas[y].charAt(x) === '1') c.fillRect((x + borda) * esc_, (y + borda) * esc_, esc_, esc_);
+    if (linhas[y].charAt(x) === '1') c.fillRect((x + borda) * e, (y + borda) * e, e, e);
 }
 
 function copiar() {
   var b = document.getElementById('bcop'), txt = dados.brcode;
-  function feito() { b.textContent = 'Código copiado ✓'; b.className = 'btn ok';
-    setTimeout(function () { b.textContent = 'Copiar código Pix'; b.className = 'btn'; }, 4000); }
-  if (navigator.clipboard && window.isSecureContext) {
-    navigator.clipboard.writeText(txt).then(feito, function () { velho(); });
-  } else velho();
+  function feito() { b.textContent = '✓ Código copiado'; b.className = 'bt ok';
+    setTimeout(function () { b.textContent = '📋 Copiar código Pix'; b.className = 'bt'; }, 4000); }
   function velho() {
-    var ta = document.createElement('textarea');
-    ta.value = txt; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
-    document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, txt.length);
-    try { document.execCommand('copy'); feito(); } catch (e) { alert('Segure o dedo no código abaixo e escolha Copiar.'); }
-    document.body.removeChild(ta);
+    var ta = document.getElementById('cc');
+    ta.focus(); ta.select(); ta.setSelectionRange(0, txt.length);
+    try { document.execCommand('copy') ? feito() : alert('Segure o dedo no código e escolha Copiar.'); }
+    catch (e) { alert('Segure o dedo no código e escolha Copiar.'); }
   }
+  if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(txt).then(feito, velho);
+  else velho();
 }
 
-function linhasInfo(d) {
-  var r = recebedor(d.brcode || '');
-  return '<div class="linhas">' +
-    '<div class="lin"><span>Pedido</span><span>' + esc(d.pedido) + '</span></div>' +
-    (d.status === 'CONCLUIDA' ? '' : '<div class="lin"><span>Válido até</span><span>' + esc(dataHora(d.expira_em)) + '</span></div>') +
-    '</div>';
+// "Seu pedido": itens, subtotal, desconto, frete e total (sem dado do cliente)
+function resumo(d) {
+  var r = d.resumo;
+  if (!r || !r.itens || !r.itens.length) return '';
+  var ad = ['Emitido em ' + dataCurta(r.data)];
+  if (r.vendedor) ad.push('Vendedor: ' + esc(r.vendedor));
+  if (r.modo) ad.push(esc(r.modo));
+  var h = '<details class="cx ped2" open><summary>📄 Seu pedido nº ' + esc(d.pedido) + '</summary>' +
+    '<p class="ad">' + ad.join(' · ') + '</p><table>';
+  r.itens.forEach(function (i) {
+    h += '<tr><td>' + esc(i.n) + '<br><span class="ad">' + esc(i.q) + ' ' + esc(i.un) + ' × ' + rs(i.u) + '</span></td>' +
+         '<td class="vl">' + rs(i.t) + '</td></tr>';
+  });
+  h += '</table><table class="tots"><tr><td>Subtotal</td><td class="vl">' + rs(r.subtotal) + '</td></tr>';
+  if (r.frete > 0) h += '<tr><td>Frete</td><td class="vl">' + rs(r.frete) + '</td></tr>';
+  if (r.acrescimo > 0) h += '<tr><td>Acréscimo</td><td class="vl">' + rs(r.acrescimo) + '</td></tr>';
+  if (r.desconto > 0) h += '<tr><td>Desconto</td><td class="vl">− ' + rs(r.desconto) + '</td></tr>';
+  h += '<tr class="tt"><td>Total</td><td class="vl">' + rs(r.total || d.valor) + '</td></tr></table></details>';
+  return h;
 }
 
 function mostrar(d) {
   dados = d;
-  var card = document.getElementById('card'), teste = d.teste ? '<div class="aviso-teste">TESTE · não pague este Pix</div>' : '';
-  var st = d.status;
+  var teste = d.teste ? '<div class="teste">TESTE · não pague este Pix</div>' : '';
+  var st = d.status, h;
   if (st === 'ATIVA' && venceu(d)) st = 'EXPIRADA';
   if (st === 'CONCLUIDA') {
-    card.innerHTML = teste + '<div class="estado pago"><div class="ico">✓</div><h2>Pagamento confirmado</h2>' +
-      '<p>Recebemos o seu Pix' + (d.pago_em ? ' em ' + esc(dataHora(d.pago_em)) : '') + '.<br>O seu pedido já vai ter andamento.</p></div>' +
-      '<div style="margin-top:18px"><div class="rot">Valor pago</div><div class="valor">' + rs(d.valor) + '</div>' + linhasInfo(d) + '</div>';
-    return;
+    h = '<div class="cx est pago">' + teste + '<div class="ico">✓</div><h2>Pagamento confirmado</h2>' +
+      '<p>Recebemos o seu Pix de <b>' + rs(d.valor) + '</b>' + (d.pago_em ? ' em ' + esc(dataHora(d.pago_em)) : '') +
+      '.<br>O seu pedido nº ' + esc(d.pedido) + ' já vai ter andamento.</p></div>';
+  } else if (st !== 'ATIVA') {
+    h = '<div class="cx est venc">' + teste + '<div class="ico">⏱</div><h2>Este Pix não vale mais</h2>' +
+      '<p>O prazo para pagar o pedido nº ' + esc(d.pedido) + ' terminou.<br>Peça um Pix novo ao seu vendedor da Comercial Barbosa.</p></div>';
+  } else {
+    h = '<div class="cx">' + teste +
+      '<p class="ped">Pedido nº ' + esc(d.pedido) + '</p><p class="val">' + rs(d.valor) + '</p>' +
+      '<p class="vale">Válido até ' + esc(dataHora(d.expira_em)) + '</p>' +
+      '<button class="bt" id="bcop" type="button">📋 Copiar código Pix</button>' +
+      '<ol class="passos"><li>Toque em <b>Copiar código Pix</b></li>' +
+      '<li>Abra o app do seu banco e escolha <b>Pix &gt; Pix Copia e Cola</b></li>' +
+      '<li>Cole o código e confirme o pagamento</li></ol>' +
+      '<textarea id="cc" readonly>' + esc(d.brcode) + '</textarea>' +
+      (d.qr && d.qr.length ? '<div class="qr">Pagando por outro aparelho? Leia o QR code:<canvas id="cv"></canvas></div>' : '') +
+      '</div>';
   }
-  if (st !== 'ATIVA') {
-    card.innerHTML = teste + '<div class="estado venc"><div class="ico">⏱</div><h2>Este Pix não vale mais</h2>' +
-      '<p>O prazo para pagar terminou. Peça um Pix novo ao seu vendedor da Comercial Barbosa.</p></div>' +
-      '<div style="margin-top:18px">' + linhasInfo(d) + '</div>';
-    return;
+  document.getElementById('tudo').innerHTML = h + resumo(d);
+  if (st === 'ATIVA') {
+    if (d.qr && d.qr.length) desenharQR(document.getElementById('cv'), d.qr);
+    document.getElementById('bcop').onclick = copiar;
   }
-  card.innerHTML = teste +
-    '<div class="rot">Valor a pagar</div><div class="valor">' + rs(d.valor) + '</div>' + linhasInfo(d) +
-    '<div class="qr"><canvas id="cv"></canvas></div>' +
-    '<div class="dica">Pelo computador: leia o QR Code com o app do banco.</div>' +
-    '<button class="btn" id="bcop" type="button">Copiar código Pix</button>' +
-    '<div class="codigo" id="cod">' + esc(d.brcode) + '</div>' +
-    '<ol class="passos"><li>Toque em <b>Copiar código Pix</b>.</li>' +
-    '<li>Abra o app do seu banco e escolha <b>Pix › Pix Copia e Cola</b>.</li>' +
-    '<li>Cole o código, confira o valor e confirme.</li></ol>';
-  if (d.qr && d.qr.length) desenharQR(document.getElementById('cv'), d.qr);
-  else document.querySelector('.qr').style.display = 'none';
-  document.getElementById('bcop').onclick = copiar;
 }
 
 function erro(txt) {
-  document.getElementById('card').innerHTML = '<div class="estado venc"><div class="ico">!</div><h2>Não achamos este Pix</h2><p>' + txt + '</p></div>';
+  document.getElementById('tudo').innerHTML = '<div class="cx est venc"><div class="ico">!</div><h2>Não achamos este Pix</h2><p>' + txt + '</p></div>';
 }
 
 function buscar() {
   if (q.has('teste')) {
-    var ex = {ok: true, pedido: '517924', valor: 178, status: q.get('teste') || 'ATIVA', teste: true,
-      expira_em: new Date(Date.now() + 36e5 * 21).toISOString().slice(0, 16), pago_em: '2026-12-22T18:55:10',
-      brcode: '00020101021226900014br.gov.bcb.pix2568pix.sicoob.com.br/qr/payload/v2/cobv/exemplo0000000000000000005204000053039865802BR5925BARBOSA E FILHOS MATERIAI6015POCOS DE CALDAS62070503***6304ABCD',
+    var ex = {ok: true, pedido: '517882', valor: 223.25, status: q.get('teste') || 'ATIVA', teste: true,
+      expira_em: q.get('teste') === 'EXPIRADA' ? '2026-12-01T10:00' : new Date(Date.now() + 36e5 * 21).toISOString().slice(0, 16),
+      pago_em: '2026-12-22T18:55:10',
+      brcode: '00020101021226900014br.gov.bcb.pix2568pix.sicoob.com.br/qr/payload/v2/exemplo0000000000000000005204000053039865802BR5925COMERCIAL BARBOSA6015POCOS DE CALDAS62070503***6304ABCD',
+      resumo: {itens: [{n: 'TIJOLINHO COMUM GRAN 24 X 5,5 X 11,5', q: '200', un: 'UN', u: 1, t: 200},
+                       {n: 'LONA PLASTICA PRETA 4 MT DE LARGURA (36 KG)', q: '5', un: 'MT', u: 7, t: 35}],
+               subtotal: 235, frete: 0, acrescimo: 0, desconto: 11.75, total: 223.25, data: '2026-12-22',
+               vendedor: 'Leandro Zanetti', modo: 'Entrega'},
       qr: []};
     for (var y = 0; y < 41; y++) { var l = ''; for (var x = 0; x < 41; x++) l += ((x * 7 + y * 13 + x * y) % 5 < 2) ? '1' : '0'; ex.qr.push(l); }
     return mostrar(ex);
@@ -179,11 +187,10 @@ function buscar() {
       if (++tentativas < 6) return setTimeout(buscar, 5000);
       return erro('Confira se o link chegou inteiro ou peça um novo ao seu vendedor.');
     }
-    var antes = dados && dados.status;
-    if (!dados || antes !== d.status) mostrar(d);
+    if (!dados || dados.status !== d.status) mostrar(d);
     if (d.status === 'ATIVA') setTimeout(buscar, 20000);   // muda sozinho para "Pagamento confirmado"
   }).catch(function () {
-    if (!dados) document.getElementById('card').innerHTML = '<div class="carregando">Sem internet? Tentando de novo…</div>';
+    if (!dados) document.getElementById('tudo').innerHTML = '<div class="cx"><div class="car">Sem internet? Tentando de novo…</div></div>';
     setTimeout(buscar, 6000);
   });
 }
