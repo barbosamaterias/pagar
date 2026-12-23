@@ -135,17 +135,20 @@ function mostrar(d) {
   dados = d;
   var teste = d.teste ? '<div class="teste">TESTE · não pague este Pix</div>' : '';
   var st = d.status, h;
+  // Luiz 23/12: Pix do Cobranças (fechamento etc.) vem com a descricao no lugar do nº do pedido
+  var desc = d.resumo && d.resumo.descricao ? String(d.resumo.descricao) : '';
+  var ref = desc ? esc(desc) : 'Pedido nº ' + esc(d.pedido);
   if (st === 'ATIVA' && venceu(d)) st = 'EXPIRADA';
   if (st === 'CONCLUIDA') {
     h = '<div class="cx est pago">' + teste + '<div class="ico">✓</div><h2>Pagamento confirmado</h2>' +
       '<p>Recebemos o seu Pix de <b>' + rs(d.valor) + '</b>' + (d.pago_em ? ' em ' + esc(dataHora(d.pago_em)) : '') +
-      '.<br>O seu pedido nº ' + esc(d.pedido) + ' já vai ter andamento.</p></div>';
+      (desc ? '.<br>' + esc(desc) + '. Obrigado!' : '.<br>O seu pedido nº ' + esc(d.pedido) + ' já vai ter andamento.') + '</p></div>';
   } else if (st !== 'ATIVA') {
     h = '<div class="cx est venc">' + teste + '<div class="ico">⏱</div><h2>Este Pix não vale mais</h2>' +
-      '<p>O prazo para pagar o pedido nº ' + esc(d.pedido) + ' terminou.<br>Peça um Pix novo ao seu vendedor da Comercial Barbosa.</p></div>';
+      (desc ? '<p>O prazo para pagar este Pix (' + esc(desc) + ') terminou.<br>Peça um Pix novo à Comercial Barbosa.</p></div>' : '<p>O prazo para pagar o pedido nº ' + esc(d.pedido) + ' terminou.<br>Peça um Pix novo ao seu vendedor da Comercial Barbosa.</p></div>');
   } else {
     h = '<div class="cx">' + teste +
-      '<p class="ped">Pedido nº ' + esc(d.pedido) + '</p><p class="val">' + rs(d.valor) + '</p>' +
+      '<p class="ped">' + ref + '</p><p class="val">' + rs(d.valor) + '</p>' +
       '<p class="vale">Válido até ' + esc(dataHora(d.expira_em)) + '</p>' +
       '<button class="bt" id="bcop" type="button">📋 Copiar código Pix</button>' +
       '<ol class="passos"><li>Toque em <b>Copiar código Pix</b></li>' +
